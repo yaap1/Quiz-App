@@ -25,10 +25,18 @@ const finalScore = document.getElementById("final-score");
 const resultsList = document.getElementById("results-list");
 
 startBtn.addEventListener("click", async function() {
-    await loadQuestions();
-    startScreen.classList.add("hidden");
-    questionScreen.classList.remove("hidden");
-    displayQuestion();
+    try {
+        await loadQuestions();
+
+        startScreen.classList.add("hidden");
+        questionScreen.classList.remove("hidden");
+
+        displayQuestion();
+
+    } catch (error) {
+        console.error(error);
+        alert("Unable to load the quiz. Please try again.");
+    }
 });
 
 nextQuestionBtn.addEventListener("click", function() {
@@ -45,8 +53,16 @@ nextQuestionBtn.addEventListener("click", function() {
 
 async function loadQuestions() {
     const response = await fetch("questions.json");
+
+    if (!response.ok) {
+        throw new Error("Failed to load questions");
+    }
+
     questions = await response.json();
-    console.log(questions);
+
+    if (questions.length === 0) {
+        throw new Error("No questions available");
+    }
 }
 
 function displayQuestion() {
