@@ -31,6 +31,18 @@ startBtn.addEventListener("click", async function() {
     displayQuestion();
 });
 
+nextQuestionBtn.addEventListener("click", function() {
+    currentQuestionIndex++;
+
+    if (currentQuestionIndex < questions.length) {
+        displayQuestion();
+    } else {
+        questionScreen.classList.add("hidden");
+        resultsScreen.classList.remove("hidden");
+        displayResults();
+    }
+});
+
 async function loadQuestions() {
     const response = await fetch("questions.json");
     questions = await response.json();
@@ -44,6 +56,8 @@ function displayQuestion() {
 
     // Clear the answer container
     answerContainer.innerHTML = "";
+
+    nextQuestionBtn.disabled = true;
 
     for (const option of currentQuestion.options) {
         const button = document.createElement("button");
@@ -60,6 +74,13 @@ function displayQuestion() {
 
 function checkAnswer(selectedAnswer, button) {
     const currentQuestion = questions[currentQuestionIndex];
+
+    userAnswers.push({
+        question: currentQuestion.question,
+        selectedAnswer: selectedAnswer,
+        correctAnswer: currentQuestion.correctAnswer,
+        isCorrect: selectedAnswer === currentQuestion.correctAnswer
+    });
 
     if (selectedAnswer === currentQuestion.correctAnswer) {
         score++;
@@ -79,4 +100,53 @@ function checkAnswer(selectedAnswer, button) {
             answerButton.classList.add("correct");
         }
     }
+
+    nextQuestionBtn.disabled = false;
 }
+
+function displayResults() {
+    finalScore.textContent = `Your Score: ${score}/${questions.length}`;
+
+    resultsList.innerHTML = "";
+
+    for (const answer of userAnswers) {
+        const result = document.createElement("div");
+        result.classList.add("result-item");
+
+        const question = document.createElement("h3");
+        question.textContent = answer.question;
+
+        const selected = document.createElement("p");
+        selected.textContent = `Your answer: ${answer.selectedAnswer}`;
+
+        const correct = document.createElement("p");
+        correct.textContent = `Correct answer: ${answer.correctAnswer}`;
+
+        if (answer.isCorrect) {
+            result.classList.add("result-correct");
+        } else {
+            result.classList.add("result-incorrect");
+        }
+
+        result.appendChild(question);
+        result.appendChild(selected);
+        result.appendChild(correct);
+
+        resultsList.appendChild(result);
+    }
+}
+
+function resetQuiz() {
+    currentQuestionIndex = 0;
+    score = 0;
+    userAnswers = [];
+
+    scoreDisplay.textContent = "Score: 0";
+    resultsList.innerHTML = "";
+}
+
+restartBtn.addEventListener("click", function() {
+    resetQuiz();
+    resultsScreen.classList.add("hidden");
+    startScreen.classList.remove("hidden");
+});

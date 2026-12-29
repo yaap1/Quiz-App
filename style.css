@@ -65,3 +65,20 @@ button:not(:disabled):hover {
 .incorrect {
     background-color: red;
 }
+
+.result-item {
+    text-align: left;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 10px;
+}
+
+.result-correct {
+    background-color: #dcfce7;
+    border-left: 5px solid green;
+}
+
+.result-incorrect {
+    background-color: #fee2e2;
+    border-left: 5px solid red;
+}
