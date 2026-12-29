@@ -1,0 +1,28 @@
+h1 {
+    color: blue;
+    font-size: 32px;
+}
+
+body {
+    background-color: #ecfdf5;
+    font-family: Arial;
+    text-align: center;
+}
+
+button {
+    background-color: #2563eb;
+    color: white;
+    border-radius: 10px;
+    border: none;
+    padding: 12px 24px;
+    margin: 10px;
+    font-size: 16px;
+}
+
+#start-screen, #question-screen, #results-screen {
+    background-color: white;
+    max-width: 500px;
+    padding: 30px;
+    border-radius: 16px;
+    margin: 20px auto;
+}
