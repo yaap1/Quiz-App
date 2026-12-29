@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Linking CSS file for styling -->
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz App</title>
+</head>
+<body>
+    <!-- Welcome Screen -->
+    <div id="start-screen">
+        <h1>Quiz App</h1>
+        <p>Welcome to Quiz App!</p>
+        <button id="start-btn">Start Quiz</button>
+    </div>
+
+    <!-- Question Screen -->
+    <div id="question-screen">
+        <p id="question-number">Question 1</p>
+        <h2 id="question-text">Which data structure follows FIFO?</h2>
+        <button class="answer-btn">Stack</button>
+        <button class="answer-btn">Queue</button>
+        <button class="answer-btn">Tree</button>
+        <button class="answer-btn">Graph</button>
+        <button id="next-question-btn">Next Question</button>
+    </div>
+
+    <!-- Results Screen -->
+    <div id="results-screen">
+        <h2>Quiz Complete</h2>
+        <p id="final-score">Your Score: 0/10</p>
+    </div>
+
+    <div id="results-list">
+        <button id="restart-btn">Restart Quiz</button>
+    </div>
+
+<!-- Linking JavaScript file for functionality -->
+    <script src="script.js"></script>
+
+</body>
+</html>
