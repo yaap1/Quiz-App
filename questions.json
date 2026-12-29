@@ -1,0 +1,22 @@
+[
+    {
+        "id": 1,
+        "question": "Which data structure follows FIFO?",
+        "options": ["Stack", "Queue", "Tree", "Graph"],
+        "correctAnswer": "Queue"
+    },
+
+    {
+        "id": 2,
+        "question": "Which data structure follows LIFO?",
+        "options": ["Queue", "Graph", "Stack", "Array"],
+        "correctAnswer": "Stack"
+    },
+
+    {
+        "id": 3,
+        "question": "What is the time complexity of binary search?",
+        "options": ["O(n)", "O(n^2)", "O(log n)", "O(1)"],
+        "correctAnswer": "O(log n)"
+    }
+]
