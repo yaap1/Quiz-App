@@ -255,3 +255,45 @@ button:not(.category-card):not(.difficulty-btn):not(:disabled):hover {
     background-color: #fee2e2;
     border-color: #dc2626;
 }
+
+#settings-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin: 15px 0 25px;
+}
+
+.setting-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+}
+
+.setting-item label {
+    font-size: 13px;
+    font-weight: bold;
+    color: #475569;
+}
+
+.setting-item select {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    background-color: #f8fafc;
+    color: #1e293b;
+    font-size: 14px;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+.setting-item select:hover {
+    border-color: #93c5fd;
+}
+
+.setting-item select:focus {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+    border-color: #2563eb;
+}

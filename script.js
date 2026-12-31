@@ -9,6 +9,7 @@ let timeLeft = 60;
 let timerInterval;
 let selectedCategory = "All Categories";
 let selectedDifficulty = "All";
+let selectedTimeLimit = 60;
 
 // Screen elements
 const startScreen = document.getElementById("start-screen");
@@ -16,6 +17,8 @@ const questionScreen = document.getElementById("question-screen");
 const resultsScreen = document.getElementById("results-screen");
 const categoryCards = document.querySelectorAll(".category-card");
 const difficultyButtons = document.querySelectorAll(".difficulty-btn");
+const questionCountSelect = document.getElementById("question-count");
+const timeLimitSelect = document.getElementById("time-limit");
 
 // Button elements
 const startBtn = document.getElementById("start-btn");
@@ -38,6 +41,13 @@ startBtn.addEventListener("click", async function() {
     try {
         await loadQuestions();
         shuffleQuestions();
+
+        const selectedCount = questionCountSelect.value;
+        selectedTimeLimit = Number(timeLimitSelect.value);
+
+        if (selectedCount !== "All") {
+            questions = questions.slice(0, Number(selectedCount));
+        }
 
         startScreen.classList.add("hidden");
         questionScreen.classList.remove("hidden");
@@ -201,7 +211,13 @@ restartBtn.addEventListener("click", function() {
 function startTimer() {
     clearInterval(timerInterval);
 
-    timeLeft = 60;
+    if (selectedTimeLimit === 0) {
+        timerDisplay.textContent = "Untimed";
+        return;
+    }
+
+    timeLeft = selectedTimeLimit;
+
     timerDisplay.textContent = `Time remaining: ${timeLeft}s`;
 
     timerInterval = setInterval(function() {
