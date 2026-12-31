@@ -1,143 +1,1562 @@
-
 [
     {
         "id": 1,
         "category": "Data Structures",
-        "question": "Which data structure follows FIFO?",
-        "options": ["Stack", "Queue", "Tree", "Graph"],
+        "difficulty": "Easy",
+        "question": "Which structure follows FIFO?",
+        "options": [
+            "Queue",
+            "Stack",
+            "Tree",
+            "Graph"
+        ],
         "correctAnswer": "Queue"
     },
     {
         "id": 2,
         "category": "Data Structures",
-        "question": "Which data structure follows LIFO?",
-        "options": ["Queue", "Stack", "Graph", "Linked List"],
+        "difficulty": "Easy",
+        "question": "Which structure follows LIFO?",
+        "options": [
+            "Queue",
+            "Graph",
+            "Heap",
+            "Stack"
+        ],
         "correctAnswer": "Stack"
     },
     {
         "id": 3,
-        "category": "Algorithms",
-        "question": "What is the worst-case time complexity of binary search?",
-        "options": ["O(n)", "O(n²)", "O(log n)", "O(1)"],
-        "correctAnswer": "O(log n)"
+        "category": "Data Structures",
+        "difficulty": "Easy",
+        "question": "Maximum children of a binary tree node?",
+        "options": [
+            "3",
+            "4",
+            "2",
+            "1"
+        ],
+        "correctAnswer": "2"
     },
     {
         "id": 4,
-        "category": "Algorithms",
-        "question": "Which data structure is typically used in breadth-first search?",
-        "options": ["Stack", "Queue", "Hash Table", "Heap"],
-        "correctAnswer": "Queue"
+        "category": "Data Structures",
+        "difficulty": "Easy",
+        "question": "Average lookup time in a well-designed hash table?",
+        "options": [
+            "O(n²)",
+            "O(1)",
+            "O(n)",
+            "O(log n)"
+        ],
+        "correctAnswer": "O(1)"
     },
     {
         "id": 5,
-        "category": "Algorithms",
-        "question": "Which sorting algorithm has a worst-case time complexity of O(n log n)?",
-        "options": ["Bubble Sort", "Selection Sort", "Insertion Sort", "Merge Sort"],
-        "correctAnswer": "Merge Sort"
+        "category": "Data Structures",
+        "difficulty": "Easy",
+        "question": "Which structure stores key-value pairs?",
+        "options": [
+            "Map",
+            "Stack",
+            "Queue",
+            "Set"
+        ],
+        "correctAnswer": "Map"
     },
     {
         "id": 6,
         "category": "Data Structures",
-        "question": "What is the maximum number of children a node in a binary tree can have?",
-        "options": ["1", "2", "3", "4"],
-        "correctAnswer": "2"
+        "difficulty": "Easy",
+        "question": "Which structure stores unique elements?",
+        "options": [
+            "List",
+            "Queue",
+            "Array",
+            "Set"
+        ],
+        "correctAnswer": "Set"
     },
     {
         "id": 7,
-        "category": "Algorithms",
-        "question": "Which algorithm finds shortest paths in a graph with non-negative edge weights?",
-        "options": ["Kruskal's Algorithm", "Dijkstra's Algorithm", "Depth-First Search", "Merge Sort"],
-        "correctAnswer": "Dijkstra's Algorithm"
+        "category": "Data Structures",
+        "difficulty": "Easy",
+        "question": "What is the top node of a tree called?",
+        "options": [
+            "Edge",
+            "Child",
+            "Root",
+            "Leaf"
+        ],
+        "correctAnswer": "Root"
     },
     {
         "id": 8,
         "category": "Data Structures",
-        "question": "What is the average-case lookup time in a well-designed hash table?",
-        "options": ["O(n)", "O(log n)", "O(1)", "O(n²)"],
-        "correctAnswer": "O(1)"
+        "difficulty": "Easy",
+        "question": "Which structure represents vertices and edges?",
+        "options": [
+            "String",
+            "Graph",
+            "Array",
+            "Stack"
+        ],
+        "correctAnswer": "Graph"
     },
     {
         "id": 9,
-        "category": "Algorithms",
-        "question": "What prevents a recursive function from calling itself indefinitely?",
-        "options": ["A loop", "A base case", "An array", "A constructor"],
-        "correctAnswer": "A base case"
+        "category": "Data Structures",
+        "difficulty": "Easy",
+        "question": "What operation adds an item to a stack?",
+        "options": [
+            "Push",
+            "Pop",
+            "Peek",
+            "Poll"
+        ],
+        "correctAnswer": "Push"
     },
     {
         "id": 10,
-        "category": "Algorithms",
-        "question": "Which algorithm constructs a minimum spanning tree?",
-        "options": ["Binary Search", "Dijkstra's Algorithm", "Kruskal's Algorithm", "Quick Sort"],
-        "correctAnswer": "Kruskal's Algorithm"
+        "category": "Data Structures",
+        "difficulty": "Easy",
+        "question": "What is the index of the first element in a zero-indexed array?",
+        "options": [
+            "1",
+            "-1",
+            "2",
+            "0"
+        ],
+        "correctAnswer": "0"
     },
     {
         "id": 11,
-        "category": "Java",
-        "question": "Which keyword is used for class inheritance in Java?",
-        "options": ["implements", "extends", "inherits", "super"],
-        "correctAnswer": "extends"
+        "category": "Data Structures",
+        "difficulty": "Medium",
+        "question": "What is the worst-case search time in an unsorted array?",
+        "options": [
+            "O(log n)",
+            "O(n log n)",
+            "O(n)",
+            "O(1)"
+        ],
+        "correctAnswer": "O(n)"
     },
     {
         "id": 12,
-        "category": "Java",
-        "question": "Which method compares the contents of two Java strings?",
-        "options": ["equals()", "compare()", "match()", "same()"],
-        "correctAnswer": "equals()"
+        "category": "Data Structures",
+        "difficulty": "Medium",
+        "question": "What is the time to insert at the head of a singly linked list?",
+        "options": [
+            "O(n²)",
+            "O(1)",
+            "O(n)",
+            "O(log n)"
+        ],
+        "correctAnswer": "O(1)"
     },
     {
         "id": 13,
-        "category": "Java",
-        "question": "Which Java collection implements a dynamically resizable array?",
-        "options": ["HashMap", "HashSet", "ArrayList", "TreeMap"],
-        "correctAnswer": "ArrayList"
+        "category": "Data Structures",
+        "difficulty": "Medium",
+        "question": "Which traversal of a BST returns keys in sorted order?",
+        "options": [
+            "Inorder",
+            "Preorder",
+            "Postorder",
+            "Level order"
+        ],
+        "correctAnswer": "Inorder"
     },
     {
         "id": 14,
-        "category": "Java",
-        "question": "Which keyword prevents a variable from being reassigned in Java?",
-        "options": ["static", "private", "void", "final"],
-        "correctAnswer": "final"
+        "category": "Data Structures",
+        "difficulty": "Medium",
+        "question": "What is the minimum element in a min heap?",
+        "options": [
+            "Last leaf",
+            "Right child",
+            "Leftmost leaf",
+            "Root"
+        ],
+        "correctAnswer": "Root"
     },
     {
         "id": 15,
-        "category": "Java",
-        "question": "What is the result of integer division 7 / 2 in Java?",
-        "options": ["3.5", "4", "3", "2"],
-        "correctAnswer": "3"
+        "category": "Data Structures",
+        "difficulty": "Medium",
+        "question": "What is the worst-case lookup time in a hash table with separate chaining?",
+        "options": [
+            "O(log n)",
+            "O(n log n)",
+            "O(n)",
+            "O(1)"
+        ],
+        "correctAnswer": "O(n)"
     },
     {
         "id": 16,
-        "category": "Python",
-        "question": "Which keyword defines a function in Python?",
-        "options": ["function", "def", "func", "method"],
-        "correctAnswer": "def"
+        "category": "Data Structures",
+        "difficulty": "Medium",
+        "question": "What is the space complexity of an adjacency matrix for V vertices?",
+        "options": [
+            "O(1)",
+            "O(V²)",
+            "O(V)",
+            "O(log V)"
+        ],
+        "correctAnswer": "O(V²)"
     },
     {
         "id": 17,
-        "category": "Python",
-        "question": "Which Python data type is immutable?",
-        "options": ["List", "Dictionary", "Set", "Tuple"],
-        "correctAnswer": "Tuple"
+        "category": "Data Structures",
+        "difficulty": "Medium",
+        "question": "Which structure supports insertion and removal at both ends?",
+        "options": [
+            "Deque",
+            "Stack",
+            "Set",
+            "BST"
+        ],
+        "correctAnswer": "Deque"
     },
     {
         "id": 18,
-        "category": "Python",
-        "question": "Which method adds an element to the end of a Python list?",
-        "options": ["add()", "push()", "append()", "put()"],
-        "correctAnswer": "append()"
+        "category": "Data Structures",
+        "difficulty": "Medium",
+        "question": "What is the amortized cost of appending to a doubling dynamic array?",
+        "options": [
+            "O(n)",
+            "O(log n)",
+            "O(n²)",
+            "O(1)"
+        ],
+        "correctAnswer": "O(1)"
     },
     {
         "id": 19,
-        "category": "Python",
-        "question": "What is the result of len([10, 20, 30])?",
-        "options": ["2", "3", "30", "60"],
-        "correctAnswer": "3"
+        "category": "Data Structures",
+        "difficulty": "Medium",
+        "question": "Which structure is best suited to retrieving the smallest priority repeatedly?",
+        "options": [
+            "Stack",
+            "FIFO queue",
+            "Min heap",
+            "Unsorted array"
+        ],
+        "correctAnswer": "Min heap"
     },
     {
         "id": 20,
+        "category": "Data Structures",
+        "difficulty": "Medium",
+        "question": "What is the height of a perfect binary tree with 7 nodes, counting edges?",
+        "options": [
+            "7",
+            "2",
+            "3",
+            "6"
+        ],
+        "correctAnswer": "2"
+    },
+    {
+        "id": 21,
+        "category": "Data Structures",
+        "difficulty": "Hard",
+        "question": "Insert 10, 20, 30 into an empty AVL tree. What becomes the root?",
+        "options": [
+            "20",
+            "10",
+            "30",
+            "None"
+        ],
+        "correctAnswer": "20"
+    },
+    {
+        "id": 22,
+        "category": "Data Structures",
+        "difficulty": "Hard",
+        "question": "What is the maximum number of nodes at depth d in a binary tree?",
+        "options": [
+            "d²",
+            "2d",
+            "d+1",
+            "2^d"
+        ],
+        "correctAnswer": "2^d"
+    },
+    {
+        "id": 23,
+        "category": "Data Structures",
+        "difficulty": "Hard",
+        "question": "What is the worst-case height of an ordinary BST with n distinct keys, counting edges?",
+        "options": [
+            "n/2",
+            "1",
+            "n-1",
+            "log₂ n"
+        ],
+        "correctAnswer": "n-1"
+    },
+    {
+        "id": 24,
+        "category": "Data Structures",
+        "difficulty": "Hard",
+        "question": "What is the time to build a binary heap using bottom-up heapify?",
+        "options": [
+            "O(n²)",
+            "O(n)",
+            "O(n log n)",
+            "O(log n)"
+        ],
+        "correctAnswer": "O(n)"
+    },
+    {
+        "id": 25,
+        "category": "Data Structures",
+        "difficulty": "Hard",
+        "question": "What is the expected lookup cost with separate chaining and load factor α under uniform hashing?",
+        "options": [
+            "O(1+α)",
+            "O(log α)",
+            "O(n²)",
+            "O(α²)"
+        ],
+        "correctAnswer": "O(1+α)"
+    },
+    {
+        "id": 26,
+        "category": "Data Structures",
+        "difficulty": "Hard",
+        "question": "Which technique avoids breaking linear probing searches after deletion?",
+        "options": [
+            "Clearing slots unconditionally",
+            "Sorting keys",
+            "Removing the entire table",
+            "Tombstones"
+        ],
+        "correctAnswer": "Tombstones"
+    },
+    {
+        "id": 27,
+        "category": "Data Structures",
+        "difficulty": "Hard",
+        "question": "What is the amortized cost of union-find operations with path compression and union by rank?",
+        "options": [
+            "O(n²)",
+            "O(log² n)",
+            "O(α(n))",
+            "O(n)"
+        ],
+        "correctAnswer": "O(α(n))"
+    },
+    {
+        "id": 28,
+        "category": "Data Structures",
+        "difficulty": "Hard",
+        "question": "What is the space of a trie storing strings of total length L, with sparse child maps?",
+        "options": [
+            "O(L²)",
+            "O(L)",
+            "O(log L)",
+            "O(1)"
+        ],
+        "correctAnswer": "O(L)"
+    },
+    {
+        "id": 29,
+        "category": "Data Structures",
+        "difficulty": "Hard",
+        "question": "In a zero-indexed binary heap, what is the parent index of node i > 0?",
+        "options": [
+            "floor((i-1)/2)",
+            "floor(i/2)+1",
+            "2i+1",
+            "i-1"
+        ],
+        "correctAnswer": "floor((i-1)/2)"
+    },
+    {
+        "id": 30,
+        "category": "Data Structures",
+        "difficulty": "Hard",
+        "question": "What is the worst-case cost of a range sum query in a standard segment tree?",
+        "options": [
+            "O(n)",
+            "O(1)",
+            "O(n log n)",
+            "O(log n)"
+        ],
+        "correctAnswer": "O(log n)"
+    },
+    {
+        "id": 31,
+        "category": "Algorithms",
+        "difficulty": "Easy",
+        "question": "Worst-case time of binary search?",
+        "options": [
+            "O(n²)",
+            "O(1)",
+            "O(log n)",
+            "O(n)"
+        ],
+        "correctAnswer": "O(log n)"
+    },
+    {
+        "id": 32,
+        "category": "Algorithms",
+        "difficulty": "Easy",
+        "question": "Which structure is typically used by BFS?",
+        "options": [
+            "Set",
+            "Queue",
+            "Stack",
+            "Heap"
+        ],
+        "correctAnswer": "Queue"
+    },
+    {
+        "id": 33,
+        "category": "Algorithms",
+        "difficulty": "Easy",
+        "question": "Which sorting algorithm guarantees O(n log n) worst-case time?",
+        "options": [
+            "Merge sort",
+            "Bubble sort",
+            "Insertion sort",
+            "Selection sort"
+        ],
+        "correctAnswer": "Merge sort"
+    },
+    {
+        "id": 34,
+        "category": "Algorithms",
+        "difficulty": "Easy",
+        "question": "Which algorithm finds shortest paths with nonnegative edge weights?",
+        "options": [
+            "Kruskal",
+            "Merge sort",
+            "Binary search",
+            "Dijkstra"
+        ],
+        "correctAnswer": "Dijkstra"
+    },
+    {
+        "id": 35,
+        "category": "Algorithms",
+        "difficulty": "Easy",
+        "question": "What stops recursion?",
+        "options": [
+            "Array",
+            "Loop",
+            "Base case",
+            "Constructor"
+        ],
+        "correctAnswer": "Base case"
+    },
+    {
+        "id": 36,
+        "category": "Algorithms",
+        "difficulty": "Easy",
+        "question": "Which algorithm constructs a minimum spanning tree?",
+        "options": [
+            "Quick sort",
+            "Kruskal",
+            "Binary search",
+            "Dijkstra"
+        ],
+        "correctAnswer": "Kruskal"
+    },
+    {
+        "id": 37,
+        "category": "Algorithms",
+        "difficulty": "Easy",
+        "question": "What must an array be for ordinary binary search?",
+        "options": [
+            "Sorted",
+            "Random",
+            "Empty",
+            "Reversed only"
+        ],
+        "correctAnswer": "Sorted"
+    },
+    {
+        "id": 38,
+        "category": "Algorithms",
+        "difficulty": "Easy",
+        "question": "Which search checks items one by one?",
+        "options": [
+            "Binary search",
+            "Merge sort",
+            "Heap sort",
+            "Linear search"
+        ],
+        "correctAnswer": "Linear search"
+    },
+    {
+        "id": 39,
+        "category": "Algorithms",
+        "difficulty": "Easy",
+        "question": "Which traversal explores deeply before backtracking?",
+        "options": [
+            "Selection sort",
+            "Binary search",
+            "DFS",
+            "BFS"
+        ],
+        "correctAnswer": "DFS"
+    },
+    {
+        "id": 40,
+        "category": "Algorithms",
+        "difficulty": "Easy",
+        "question": "Which sorting method repeatedly swaps adjacent out-of-order elements?",
+        "options": [
+            "Heap sort",
+            "Bubble sort",
+            "Merge sort",
+            "Counting sort"
+        ],
+        "correctAnswer": "Bubble sort"
+    },
+    {
+        "id": 41,
+        "category": "Algorithms",
+        "difficulty": "Medium",
+        "question": "Worst-case time of quicksort with consistently extreme pivots?",
+        "options": [
+            "O(n²)",
+            "O(n log n)",
+            "O(log n)",
+            "O(n)"
+        ],
+        "correctAnswer": "O(n²)"
+    },
+    {
+        "id": 42,
+        "category": "Algorithms",
+        "difficulty": "Medium",
+        "question": "Time of BFS using adjacency lists?",
+        "options": [
+            "O(V²E)",
+            "O(log V)",
+            "O(E²)",
+            "O(V+E)"
+        ],
+        "correctAnswer": "O(V+E)"
+    },
+    {
+        "id": 43,
+        "category": "Algorithms",
+        "difficulty": "Medium",
+        "question": "Which sort is stable in its standard implementation?",
+        "options": [
+            "Selection sort",
+            "In-place quicksort",
+            "Insertion sort",
+            "Heap sort"
+        ],
+        "correctAnswer": "Insertion sort"
+    },
+    {
+        "id": 44,
+        "category": "Algorithms",
+        "difficulty": "Medium",
+        "question": "What is the time complexity of two nested loops each running n times?",
+        "options": [
+            "O(1)",
+            "O(n²)",
+            "O(n)",
+            "O(log n)"
+        ],
+        "correctAnswer": "O(n²)"
+    },
+    {
+        "id": 45,
+        "category": "Algorithms",
+        "difficulty": "Medium",
+        "question": "Which algorithm finds shortest paths in an unweighted graph?",
+        "options": [
+            "BFS",
+            "DFS",
+            "Kruskal",
+            "Selection sort"
+        ],
+        "correctAnswer": "BFS"
+    },
+    {
+        "id": 46,
+        "category": "Algorithms",
+        "difficulty": "Medium",
+        "question": "Which strategy solves overlapping subproblems and stores results?",
+        "options": [
+            "Linear search",
+            "Random guessing",
+            "Selection sort",
+            "Dynamic programming"
+        ],
+        "correctAnswer": "Dynamic programming"
+    },
+    {
+        "id": 47,
+        "category": "Algorithms",
+        "difficulty": "Medium",
+        "question": "Which algorithm can detect reachable negative-weight cycles?",
+        "options": [
+            "Kruskal",
+            "Prim",
+            "Bellman-Ford",
+            "Dijkstra"
+        ],
+        "correctAnswer": "Bellman-Ford"
+    },
+    {
+        "id": 48,
+        "category": "Algorithms",
+        "difficulty": "Medium",
+        "question": "A connected undirected graph with V vertices has how many edges in a spanning tree?",
+        "options": [
+            "2V",
+            "V-1",
+            "V",
+            "V+1"
+        ],
+        "correctAnswer": "V-1"
+    },
+    {
+        "id": 49,
+        "category": "Algorithms",
+        "difficulty": "Medium",
+        "question": "What does a topological ordering require?",
+        "options": [
+            "A directed acyclic graph",
+            "A complete graph",
+            "An undirected cycle",
+            "A weighted tree only"
+        ],
+        "correctAnswer": "A directed acyclic graph"
+    },
+    {
+        "id": 50,
+        "category": "Algorithms",
+        "difficulty": "Medium",
+        "question": "How many comparisons does standard selection sort make on 5 elements?",
+        "options": [
+            "5",
+            "15",
+            "25",
+            "10"
+        ],
+        "correctAnswer": "10"
+    },
+    {
+        "id": 51,
+        "category": "Algorithms",
+        "difficulty": "Hard",
+        "question": "Solve T(n)=2T(n/2)+n using asymptotic notation.",
+        "options": [
+            "Θ(n²)",
+            "Θ(log n)",
+            "Θ(n log n)",
+            "Θ(n)"
+        ],
+        "correctAnswer": "Θ(n log n)"
+    },
+    {
+        "id": 52,
+        "category": "Algorithms",
+        "difficulty": "Hard",
+        "question": "Solve T(n)=T(n/2)+1.",
+        "options": [
+            "Θ(n²)",
+            "Θ(log n)",
+            "Θ(n)",
+            "Θ(n log n)"
+        ],
+        "correctAnswer": "Θ(log n)"
+    },
+    {
+        "id": 53,
+        "category": "Algorithms",
+        "difficulty": "Hard",
+        "question": "What is the comparison sorting worst-case lower bound?",
+        "options": [
+            "Ω(n log n)",
+            "Ω(n²)",
+            "Ω(log n)",
+            "Ω(1)"
+        ],
+        "correctAnswer": "Ω(n log n)"
+    },
+    {
+        "id": 54,
+        "category": "Algorithms",
+        "difficulty": "Hard",
+        "question": "What is the time of Floyd-Warshall for V vertices?",
+        "options": [
+            "O(V²)",
+            "O(V+E)",
+            "O(log V)",
+            "O(V³)"
+        ],
+        "correctAnswer": "O(V³)"
+    },
+    {
+        "id": 55,
+        "category": "Algorithms",
+        "difficulty": "Hard",
+        "question": "What is the time of standard 0/1 knapsack DP with n items and integer capacity W?",
+        "options": [
+            "O(log W)",
+            "O(n²W²)",
+            "O(nW)",
+            "O(n+W)"
+        ],
+        "correctAnswer": "O(nW)"
+    },
+    {
+        "id": 56,
+        "category": "Algorithms",
+        "difficulty": "Hard",
+        "question": "Which condition guarantees a unique MST in a connected undirected graph?",
+        "options": [
+            "All weights positive",
+            "All edge weights distinct",
+            "All edge weights equal",
+            "Graph has a cycle"
+        ],
+        "correctAnswer": "All edge weights distinct"
+    },
+    {
+        "id": 57,
+        "category": "Algorithms",
+        "difficulty": "Hard",
+        "question": "What is the time of counting sort for n keys in a range of size k?",
+        "options": [
+            "O(n+k)",
+            "O(nk)",
+            "O(n log k)",
+            "O(k²)"
+        ],
+        "correctAnswer": "O(n+k)"
+    },
+    {
+        "id": 58,
+        "category": "Algorithms",
+        "difficulty": "Hard",
+        "question": "What is the length of the longest common subsequence of ABCD and ACBD?",
+        "options": [
+            "2",
+            "4",
+            "1",
+            "3"
+        ],
+        "correctAnswer": "3"
+    },
+    {
+        "id": 59,
+        "category": "Algorithms",
+        "difficulty": "Hard",
+        "question": "What is the time of Dijkstra with adjacency lists and a binary heap?",
+        "options": [
+            "O(E²)",
+            "O(log V)",
+            "O((V+E) log V)",
+            "O(V³)"
+        ],
+        "correctAnswer": "O((V+E) log V)"
+    },
+    {
+        "id": 60,
+        "category": "Algorithms",
+        "difficulty": "Hard",
+        "question": "What is the minimum number of scalar multiplications for multiplying matrices 10×30, 30×5, 5×60?",
+        "options": [
+            "18000",
+            "4500",
+            "27000",
+            "9000"
+        ],
+        "correctAnswer": "4500"
+    },
+    {
+        "id": 61,
+        "category": "Java",
+        "difficulty": "Easy",
+        "question": "Which keyword declares class inheritance?",
+        "options": [
+            "extends",
+            "implements",
+            "inherits",
+            "super"
+        ],
+        "correctAnswer": "extends"
+    },
+    {
+        "id": 62,
+        "category": "Java",
+        "difficulty": "Easy",
+        "question": "Which method compares string contents?",
+        "options": [
+            "match()",
+            "same()",
+            "compare()",
+            "equals()"
+        ],
+        "correctAnswer": "equals()"
+    },
+    {
+        "id": 63,
+        "category": "Java",
+        "difficulty": "Easy",
+        "question": "Which collection implements a resizable array?",
+        "options": [
+            "HashSet",
+            "TreeMap",
+            "ArrayList",
+            "HashMap"
+        ],
+        "correctAnswer": "ArrayList"
+    },
+    {
+        "id": 64,
+        "category": "Java",
+        "difficulty": "Easy",
+        "question": "Which keyword prevents variable reassignment?",
+        "options": [
+            "void",
+            "final",
+            "static",
+            "private"
+        ],
+        "correctAnswer": "final"
+    },
+    {
+        "id": 65,
+        "category": "Java",
+        "difficulty": "Easy",
+        "question": "What is integer division 7 / 2?",
+        "options": [
+            "3",
+            "3.5",
+            "4",
+            "2"
+        ],
+        "correctAnswer": "3"
+    },
+    {
+        "id": 66,
+        "category": "Java",
+        "difficulty": "Easy",
+        "question": "Which type stores true or false?",
+        "options": [
+            "int",
+            "char",
+            "double",
+            "boolean"
+        ],
+        "correctAnswer": "boolean"
+    },
+    {
+        "id": 67,
+        "category": "Java",
+        "difficulty": "Easy",
+        "question": "Which keyword creates an object?",
+        "options": [
+            "return",
+            "void",
+            "new",
+            "class"
+        ],
+        "correctAnswer": "new"
+    },
+    {
+        "id": 68,
+        "category": "Java",
+        "difficulty": "Easy",
+        "question": "Which method prints a line to standard output?",
+        "options": [
+            "print.line()",
+            "System.out.println()",
+            "System.print()",
+            "console.log()"
+        ],
+        "correctAnswer": "System.out.println()"
+    },
+    {
+        "id": 69,
+        "category": "Java",
+        "difficulty": "Easy",
+        "question": "Which keyword declares a class?",
+        "options": [
+            "class",
+            "def",
+            "struct",
+            "function"
+        ],
+        "correctAnswer": "class"
+    },
+    {
+        "id": 70,
+        "category": "Java",
+        "difficulty": "Easy",
+        "question": "What is the default value of an int instance field?",
+        "options": [
+            "null",
+            "1",
+            "undefined",
+            "0"
+        ],
+        "correctAnswer": "0"
+    },
+    {
+        "id": 71,
+        "category": "Java",
+        "difficulty": "Medium",
+        "question": "Which exception occurs when dereferencing null?",
+        "options": [
+            "ArithmeticException",
+            "ClassNotFoundException",
+            "NullPointerException",
+            "IOException"
+        ],
+        "correctAnswer": "NullPointerException"
+    },
+    {
+        "id": 72,
+        "category": "Java",
+        "difficulty": "Medium",
+        "question": "What does static mean for a method?",
+        "options": [
+            "It cannot take parameters",
+            "It belongs to the class",
+            "It cannot return values",
+            "It is always private"
+        ],
+        "correctAnswer": "It belongs to the class"
+    },
+    {
+        "id": 73,
+        "category": "Java",
+        "difficulty": "Medium",
+        "question": "What is method overloading?",
+        "options": [
+            "Same name with different parameter lists",
+            "Same signature in a subclass",
+            "Changing a variable type",
+            "Calling a method twice"
+        ],
+        "correctAnswer": "Same name with different parameter lists"
+    },
+    {
+        "id": 74,
+        "category": "Java",
+        "difficulty": "Medium",
+        "question": "Which keyword calls a superclass constructor?",
+        "options": [
+            "this",
+            "extends",
+            "new",
+            "super"
+        ],
+        "correctAnswer": "super"
+    },
+    {
+        "id": 75,
+        "category": "Java",
+        "difficulty": "Medium",
+        "question": "What is the result of 5 % 2?",
+        "options": [
+            "2.5",
+            "0",
+            "1",
+            "2"
+        ],
+        "correctAnswer": "1"
+    },
+    {
+        "id": 76,
+        "category": "Java",
+        "difficulty": "Medium",
+        "question": "Which interface represents a collection of unique elements?",
+        "options": [
+            "Map",
+            "Set",
+            "List",
+            "Queue"
+        ],
+        "correctAnswer": "Set"
+    },
+    {
+        "id": 77,
+        "category": "Java",
+        "difficulty": "Medium",
+        "question": "What does a finally block normally do?",
+        "options": [
+            "Executes after try/catch even on return",
+            "Runs only on success",
+            "Runs only on exceptions",
+            "Never executes on return"
+        ],
+        "correctAnswer": "Executes after try/catch even on return"
+    },
+    {
+        "id": 78,
+        "category": "Java",
+        "difficulty": "Medium",
+        "question": "What is the result of \"abc\".substring(1, 3)?",
+        "options": [
+            "ab",
+            "b",
+            "abc",
+            "bc"
+        ],
+        "correctAnswer": "bc"
+    },
+    {
+        "id": 79,
+        "category": "Java",
+        "difficulty": "Medium",
+        "question": "Which access modifier limits access to the declaring class?",
+        "options": [
+            "protected",
+            "static",
+            "private",
+            "public"
+        ],
+        "correctAnswer": "private"
+    },
+    {
+        "id": 80,
+        "category": "Java",
+        "difficulty": "Medium",
+        "question": "What is the result of Arrays.asList(1, 2, 3).size()?",
+        "options": [
+            "0",
+            "3",
+            "2",
+            "1"
+        ],
+        "correctAnswer": "3"
+    },
+    {
+        "id": 81,
+        "category": "Java",
+        "difficulty": "Hard",
+        "question": "What does List<? extends Number> permit adding safely, apart from null?",
+        "options": [
+            "No non-null value",
+            "Any Number",
+            "Any Integer",
+            "Any Double"
+        ],
+        "correctAnswer": "No non-null value"
+    },
+    {
+        "id": 82,
+        "category": "Java",
+        "difficulty": "Hard",
+        "question": "What is printed by int x=3; System.out.println(x++ + ++x);?",
+        "options": [
+            "7",
+            "6",
+            "9",
+            "8"
+        ],
+        "correctAnswer": "8"
+    },
+    {
+        "id": 83,
+        "category": "Java",
+        "difficulty": "Hard",
+        "question": "If two objects are equal according to equals(), what must hold?",
+        "options": [
+            "Their fields are all identical",
+            "Their hash codes are distinct",
+            "Their hash codes are equal",
+            "They are the same reference"
+        ],
+        "correctAnswer": "Their hash codes are equal"
+    },
+    {
+        "id": 84,
+        "category": "Java",
+        "difficulty": "Hard",
+        "question": "What is the result of new String(\"a\") == new String(\"a\")?",
+        "options": [
+            "Compilation error",
+            "false",
+            "true",
+            "null"
+        ],
+        "correctAnswer": "false"
+    },
+    {
+        "id": 85,
+        "category": "Java",
+        "difficulty": "Hard",
+        "question": "What happens when a checked IOException is neither caught nor declared?",
+        "options": [
+            "Compilation error",
+            "Runtime error only",
+            "It is ignored",
+            "It becomes unchecked"
+        ],
+        "correctAnswer": "Compilation error"
+    },
+    {
+        "id": 86,
+        "category": "Java",
+        "difficulty": "Hard",
+        "question": "Which mechanism selects an overridden instance method at runtime?",
+        "options": [
+            "Method overloading",
+            "Type erasure",
+            "Static binding",
+            "Dynamic dispatch"
+        ],
+        "correctAnswer": "Dynamic dispatch"
+    },
+    {
+        "id": 87,
+        "category": "Java",
+        "difficulty": "Hard",
+        "question": "What does volatile guarantee for a Java field?",
+        "options": [
+            "Mutual exclusion",
+            "Immutability",
+            "Visibility of writes across threads",
+            "Atomicity of increments"
+        ],
+        "correctAnswer": "Visibility of writes across threads"
+    },
+    {
+        "id": 88,
+        "category": "Java",
+        "difficulty": "Hard",
+        "question": "What happens when calling add on List.of(1, 2)?",
+        "options": [
+            "Compilation error",
+            "UnsupportedOperationException",
+            "The list grows",
+            "The list is copied automatically"
+        ],
+        "correctAnswer": "UnsupportedOperationException"
+    },
+    {
+        "id": 89,
+        "category": "Java",
+        "difficulty": "Hard",
+        "question": "What does int x = Integer.MAX_VALUE; x++; produce?",
+        "options": [
+            "Integer.MIN_VALUE",
+            "Integer.MAX_VALUE",
+            "ArithmeticException",
+            "0"
+        ],
+        "correctAnswer": "Integer.MIN_VALUE"
+    },
+    {
+        "id": 90,
+        "category": "Java",
+        "difficulty": "Hard",
+        "question": "What does a try-with-resources statement automatically do?",
+        "options": [
+            "Retries failed operations",
+            "Suppresses every exception",
+            "Starts a new thread",
+            "Closes declared resources"
+        ],
+        "correctAnswer": "Closes declared resources"
+    },
+    {
+        "id": 91,
         "category": "Python",
-        "question": "Which operator performs floor division in Python?",
-        "options": ["/", "//", "%", "**"],
+        "difficulty": "Easy",
+        "question": "Which keyword defines a function?",
+        "options": [
+            "func",
+            "method",
+            "def",
+            "function"
+        ],
+        "correctAnswer": "def"
+    },
+    {
+        "id": 92,
+        "category": "Python",
+        "difficulty": "Easy",
+        "question": "Which type is immutable?",
+        "options": [
+            "Set",
+            "Tuple",
+            "List",
+            "Dictionary"
+        ],
+        "correctAnswer": "Tuple"
+    },
+    {
+        "id": 93,
+        "category": "Python",
+        "difficulty": "Easy",
+        "question": "Which method adds an element to the end of a list?",
+        "options": [
+            "append()",
+            "add()",
+            "push()",
+            "put()"
+        ],
+        "correctAnswer": "append()"
+    },
+    {
+        "id": 94,
+        "category": "Python",
+        "difficulty": "Easy",
+        "question": "What is len([10, 20, 30])?",
+        "options": [
+            "2",
+            "30",
+            "60",
+            "3"
+        ],
+        "correctAnswer": "3"
+    },
+    {
+        "id": 95,
+        "category": "Python",
+        "difficulty": "Easy",
+        "question": "Which operator performs floor division?",
+        "options": [
+            "%",
+            "**",
+            "//",
+            "/"
+        ],
         "correctAnswer": "//"
+    },
+    {
+        "id": 96,
+        "category": "Python",
+        "difficulty": "Easy",
+        "question": "Which keyword starts a conditional?",
+        "options": [
+            "case",
+            "if",
+            "when",
+            "switch"
+        ],
+        "correctAnswer": "if"
+    },
+    {
+        "id": 97,
+        "category": "Python",
+        "difficulty": "Easy",
+        "question": "What is 2 ** 3?",
+        "options": [
+            "8",
+            "6",
+            "9",
+            "5"
+        ],
+        "correctAnswer": "8"
+    },
+    {
+        "id": 98,
+        "category": "Python",
+        "difficulty": "Easy",
+        "question": "Which type stores key-value pairs?",
+        "options": [
+            "list",
+            "tuple",
+            "str",
+            "dict"
+        ],
+        "correctAnswer": "dict"
+    },
+    {
+        "id": 99,
+        "category": "Python",
+        "difficulty": "Easy",
+        "question": "What is the result of bool(0)?",
+        "options": [
+            "None",
+            "0.0",
+            "False",
+            "True"
+        ],
+        "correctAnswer": "False"
+    },
+    {
+        "id": 100,
+        "category": "Python",
+        "difficulty": "Easy",
+        "question": "Which function displays output?",
+        "options": [
+            "display.line()",
+            "print()",
+            "echo()",
+            "println()"
+        ],
+        "correctAnswer": "print()"
+    },
+    {
+        "id": 101,
+        "category": "Python",
+        "difficulty": "Medium",
+        "question": "What is [1, 2, 3][::-1]?",
+        "options": [
+            "[3, 2, 1]",
+            "[1, 2, 3]",
+            "[2, 1]",
+            "[]"
+        ],
+        "correctAnswer": "[3, 2, 1]"
+    },
+    {
+        "id": 102,
+        "category": "Python",
+        "difficulty": "Medium",
+        "question": "What is list(range(2, 7, 2))?",
+        "options": [
+            "[2, 4, 6, 8]",
+            "[2, 3, 4, 5, 6]",
+            "[4, 6]",
+            "[2, 4, 6]"
+        ],
+        "correctAnswer": "[2, 4, 6]"
+    },
+    {
+        "id": 103,
+        "category": "Python",
+        "difficulty": "Medium",
+        "question": "What is {1, 1, 2} equal to?",
+        "options": [
+            "[1, 2]",
+            "(1, 2)",
+            "{1, 2}",
+            "{1, 1, 2, 3}"
+        ],
+        "correctAnswer": "{1, 2}"
+    },
+    {
+        "id": 104,
+        "category": "Python",
+        "difficulty": "Medium",
+        "question": "What does enumerate() yield?",
+        "options": [
+            "Sorted values",
+            "Index-value pairs",
+            "Only indices",
+            "Only values"
+        ],
+        "correctAnswer": "Index-value pairs"
+    },
+    {
+        "id": 105,
+        "category": "Python",
+        "difficulty": "Medium",
+        "question": "What is -7 // 2?",
+        "options": [
+            "-4",
+            "-3",
+            "3",
+            "4"
+        ],
+        "correctAnswer": "-4"
+    },
+    {
+        "id": 106,
+        "category": "Python",
+        "difficulty": "Medium",
+        "question": "What is [x*x for x in range(3)]?",
+        "options": [
+            "[1, 4, 9]",
+            "[0, 2, 4]",
+            "[0, 1, 2]",
+            "[0, 1, 4]"
+        ],
+        "correctAnswer": "[0, 1, 4]"
+    },
+    {
+        "id": 107,
+        "category": "Python",
+        "difficulty": "Medium",
+        "question": "What exception does {}['missing'] raise?",
+        "options": [
+            "ValueError",
+            "TypeError",
+            "KeyError",
+            "IndexError"
+        ],
+        "correctAnswer": "KeyError"
+    },
+    {
+        "id": 108,
+        "category": "Python",
+        "difficulty": "Medium",
+        "question": "What does *args collect in a function definition?",
+        "options": [
+            "All local variables",
+            "Extra positional arguments as a tuple",
+            "Keyword arguments as a dict",
+            "Only strings"
+        ],
+        "correctAnswer": "Extra positional arguments as a tuple"
+    },
+    {
+        "id": 109,
+        "category": "Python",
+        "difficulty": "Medium",
+        "question": "What is 'hello'[1:4]?",
+        "options": [
+            "ell",
+            "hel",
+            "ello",
+            "el"
+        ],
+        "correctAnswer": "ell"
+    },
+    {
+        "id": 110,
+        "category": "Python",
+        "difficulty": "Medium",
+        "question": "What does the is operator test?",
+        "options": [
+            "Value equality",
+            "Type conversion",
+            "Membership",
+            "Object identity"
+        ],
+        "correctAnswer": "Object identity"
+    },
+    {
+        "id": 111,
+        "category": "Python",
+        "difficulty": "Hard",
+        "question": "After a=[1,2]; b=a; b.append(3), what is a?",
+        "options": [
+            "[3]",
+            "None",
+            "[1, 2, 3]",
+            "[1, 2]"
+        ],
+        "correctAnswer": "[1, 2, 3]"
+    },
+    {
+        "id": 112,
+        "category": "Python",
+        "difficulty": "Hard",
+        "question": "What is the result of list(zip([1,2,3], ['a','b']))?",
+        "options": [
+            "[]",
+            "[(1, 'a'), (2, 'b')]",
+            "[(1, 'a'), (2, 'b'), (3, None)]",
+            "[(1, 2, 3), ('a', 'b')]"
+        ],
+        "correctAnswer": "[(1, 'a'), (2, 'b')]"
+    },
+    {
+        "id": 113,
+        "category": "Python",
+        "difficulty": "Hard",
+        "question": "When are default argument expressions evaluated in Python?",
+        "options": [
+            "When the function is defined",
+            "On every call",
+            "When the function returns",
+            "Only when an exception occurs"
+        ],
+        "correctAnswer": "When the function is defined"
+    },
+    {
+        "id": 114,
+        "category": "Python",
+        "difficulty": "Hard",
+        "question": "What does yield turn a normal function into?",
+        "options": [
+            "A class",
+            "A thread",
+            "A decorator automatically",
+            "A generator function"
+        ],
+        "correctAnswer": "A generator function"
+    },
+    {
+        "id": 115,
+        "category": "Python",
+        "difficulty": "Hard",
+        "question": "What is the result of sorted([3,1,2], reverse=True)?",
+        "options": [
+            "[3, 1, 2]",
+            "None",
+            "[3, 2, 1]",
+            "[1, 2, 3]"
+        ],
+        "correctAnswer": "[3, 2, 1]"
+    },
+    {
+        "id": 116,
+        "category": "Python",
+        "difficulty": "Hard",
+        "question": "What is the result of any([0, '', None])?",
+        "options": [
+            "TypeError",
+            "False",
+            "True",
+            "None"
+        ],
+        "correctAnswer": "False"
+    },
+    {
+        "id": 117,
+        "category": "Python",
+        "difficulty": "Hard",
+        "question": "What is the result of [i for i in range(5) if i % 2 == 0]?",
+        "options": [
+            "[0, 2, 4]",
+            "[2, 4]",
+            "[1, 3]",
+            "[0, 1, 2, 3, 4]"
+        ],
+        "correctAnswer": "[0, 2, 4]"
+    },
+    {
+        "id": 118,
+        "category": "Python",
+        "difficulty": "Hard",
+        "question": "After a=[[1],[2]]; b=a.copy(); b[0].append(9), what is a?",
+        "options": [
+            "[[1], [2]]",
+            "[[9], [2]]",
+            "[[1], [2], [9]]",
+            "[[1, 9], [2]]"
+        ],
+        "correctAnswer": "[[1, 9], [2]]"
+    },
+    {
+        "id": 119,
+        "category": "Python",
+        "difficulty": "Hard",
+        "question": "What is the result of (lambda x: x + 1)(4)?",
+        "options": [
+            "None",
+            "TypeError",
+            "5",
+            "4"
+        ],
+        "correctAnswer": "5"
+    },
+    {
+        "id": 120,
+        "category": "Python",
+        "difficulty": "Hard",
+        "question": "What does nonlocal allow a nested function to do?",
+        "options": [
+            "Prevent variable reassignment",
+            "Rebind a variable in an enclosing function scope",
+            "Rebind any global variable",
+            "Declare a class field"
+        ],
+        "correctAnswer": "Rebind a variable in an enclosing function scope"
     }
 ]

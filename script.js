@@ -8,12 +8,14 @@ let userAnswers = [];
 let timeLeft = 60;
 let timerInterval;
 let selectedCategory = "All Categories";
+let selectedDifficulty = "All";
 
 // Screen elements
 const startScreen = document.getElementById("start-screen");
 const questionScreen = document.getElementById("question-screen");
 const resultsScreen = document.getElementById("results-screen");
 const categoryCards = document.querySelectorAll(".category-card");
+const difficultyButtons = document.querySelectorAll(".difficulty-btn");
 
 // Button elements
 const startBtn = document.getElementById("start-btn");
@@ -69,17 +71,17 @@ async function loadQuestions() {
 
     const allQuestions = await response.json();
 
-    console.log("Selected category:", selectedCategory);
+    questions = allQuestions.filter(question => {
+        const matchesCategory =
+            selectedCategory === "All Categories" ||
+            question.category === selectedCategory;
 
-    if (selectedCategory === "All Categories") {
-        questions = allQuestions;
-    } else {
-        questions = allQuestions.filter(question =>
-            question.category === selectedCategory
-        );
-    }
+        const matchesDifficulty =
+            selectedDifficulty === "All" ||
+            question.difficulty === selectedDifficulty;
 
-    console.log("Filtered question count:", questions.length);
+        return matchesCategory && matchesDifficulty;
+    });
 
     if (questions.length === 0) {
         throw new Error("No questions available");
@@ -254,5 +256,20 @@ categoryCards.forEach(card => {
         selectedCategory = card.dataset.category;
 
         console.log(selectedCategory);
+    });
+});
+
+difficultyButtons.forEach(button => {
+    button.addEventListener("click", function() {
+
+        difficultyButtons.forEach(b => {
+            b.classList.remove("selected");
+        });
+
+        button.classList.add("selected");
+
+        selectedDifficulty = button.dataset.difficulty;
+
+        console.log(selectedDifficulty);
     });
 });

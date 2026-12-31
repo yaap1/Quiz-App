@@ -54,7 +54,7 @@ button:hover {
     display: none;
 }
 
-button:not(.category-card):not(:disabled):hover {
+button:not(.category-card):not(.difficulty-btn):not(:disabled):hover {
     background-color: #1d4ed8;
 }
 
@@ -196,4 +196,62 @@ button:not(.category-card):not(:disabled):hover {
 .category-card.selected:hover {
     background-color: #eff6ff;
     border-color: #2563eb;
+}
+
+#difficulty-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 15px 0 25px;
+}
+
+.difficulty-btn {
+    background-color: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px 5px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.difficulty-btn[data-difficulty="All"] {
+    color: #475569;
+}
+
+.difficulty-btn[data-difficulty="Easy"] {
+    color: #15803d;
+}
+
+.difficulty-btn[data-difficulty="Medium"] {
+    color: #b45309;
+}
+
+.difficulty-btn[data-difficulty="Hard"] {
+    color: #b91c1c;
+}
+
+.difficulty-btn:hover {
+    transform: translateY(-3px);
+}
+
+.difficulty-btn[data-difficulty="All"].selected {
+    background-color: #e2e8f0;
+    border-color: #64748b;
+}
+
+.difficulty-btn[data-difficulty="Easy"].selected {
+    background-color: #dcfce7;
+    border-color: #16a34a;
+}
+
+.difficulty-btn[data-difficulty="Medium"].selected {
+    background-color: #fef3c7;
+    border-color: #d97706;
+}
+
+.difficulty-btn[data-difficulty="Hard"].selected {
+    background-color: #fee2e2;
+    border-color: #dc2626;
 }
