@@ -5,18 +5,58 @@
         "options": ["Stack", "Queue", "Tree", "Graph"],
         "correctAnswer": "Queue"
     },
-
     {
         "id": 2,
         "question": "Which data structure follows LIFO?",
         "options": ["Queue", "Graph", "Stack", "Array"],
         "correctAnswer": "Stack"
     },
-
     {
         "id": 3,
-        "question": "What is the time complexity of binary search?",
+        "question": "What is the worst-case time complexity of binary search?",
         "options": ["O(n)", "O(n^2)", "O(log n)", "O(1)"],
         "correctAnswer": "O(log n)"
+    },
+    {
+        "id": 4,
+        "question": "Which data structure is typically used for breadth-first search?",
+        "options": ["Stack", "Queue", "Heap", "HashMap"],
+        "correctAnswer": "Queue"
+    },
+    {
+        "id": 5,
+        "question": "Which sorting algorithm has a worst-case time complexity of O(n log n)?",
+        "options": ["Bubble Sort", "Insertion Sort", "Merge Sort", "Selection Sort"],
+        "correctAnswer": "Merge Sort"
+    },
+    {
+        "id": 6,
+        "question": "How many children can a node in a binary tree have at most?",
+        "options": ["1", "2", "3", "Unlimited"],
+        "correctAnswer": "2"
+    },
+    {
+        "id": 7,
+        "question": "Which algorithm finds shortest paths in a graph with non-negative edge weights?",
+        "options": ["Kruskal's Algorithm", "Prim's Algorithm", "Dijkstra's Algorithm", "Depth-First Search"],
+        "correctAnswer": "Dijkstra's Algorithm"
+    },
+    {
+        "id": 8,
+        "question": "What is the average-case lookup time in a well-designed hash table?",
+        "options": ["O(n)", "O(log n)", "O(n^2)", "O(1)"],
+        "correctAnswer": "O(1)"
+    },
+    {
+        "id": 9,
+        "question": "What prevents a recursive function from calling itself indefinitely?",
+        "options": ["A constructor", "A base case", "A loop", "A global variable"],
+        "correctAnswer": "A base case"
+    },
+    {
+        "id": 10,
+        "question": "Which algorithm is used to construct a minimum spanning tree?",
+        "options": ["Binary Search", "Dijkstra's Algorithm", "Kruskal's Algorithm", "Merge Sort"],
+        "correctAnswer": "Kruskal's Algorithm"
     }
 ]
