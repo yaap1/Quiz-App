@@ -5,11 +5,13 @@ let score = 0;
 let userAnswers = [];
 let timeLeft = 60;
 let timerInterval;
+let selectedCategory = "All Categories";
 
 // Screen elements
 const startScreen = document.getElementById("start-screen");
 const questionScreen = document.getElementById("question-screen");
 const resultsScreen = document.getElementById("results-screen");
+const categoryCards = document.querySelectorAll(".category-card");
 
 // Button elements
 const startBtn = document.getElementById("start-btn");
@@ -225,3 +227,18 @@ function shuffleQuestions() {
         questions[j] = temp;
     }
 }
+
+categoryCards.forEach(card => {
+    card.addEventListener("click", function() {
+
+        categoryCards.forEach(c => {
+            c.classList.remove("selected");
+        });
+
+        card.classList.add("selected");
+
+        selectedCategory = card.dataset.category;
+
+        console.log(selectedCategory);
+    });
+});
