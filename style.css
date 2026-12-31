@@ -155,9 +155,9 @@ button:not(.category-card):not(.difficulty-btn):not(:disabled):hover {
 
 #category-container {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-    margin: 25px 0;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin: 15px 0;
 }
 
 .category-card {
@@ -169,10 +169,6 @@ button:not(.category-card):not(.difficulty-btn):not(:disabled):hover {
     cursor: pointer;
     text-align: center;
     transition: all 0.2s ease;
-}
-
-.category-card:first-child {
-    grid-column: span 2;
 }
 
 .category-card h3 {
@@ -296,4 +292,32 @@ button:not(.category-card):not(.difficulty-btn):not(:disabled):hover {
     outline: 2px solid #2563eb;
     outline-offset: 2px;
     border-color: #2563eb;
+}
+
+#start-screen {
+    max-width: 950px;
+}
+
+.category-card {
+    padding: 25px 12px;
+    min-height: 120px;
+}
+
+.category-card h3 {
+    font-size: 16px;
+    margin: 0 0 10px;
+}
+
+.category-card p {
+    display: block;
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.5;
+    margin: 0;
+}
+
+@media (max-width: 800px) {
+    #category-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
