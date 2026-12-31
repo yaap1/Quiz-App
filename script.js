@@ -22,6 +22,7 @@ const questionText = document.getElementById("question-text");
 const answerContainer = document.getElementById("answer-container");
 const scoreDisplay = document.getElementById("score-display");
 const timerDisplay = document.getElementById("timer");
+const progressBar = document.getElementById("progress-bar");
 
 // Results elements
 const finalScore = document.getElementById("final-score");
@@ -30,6 +31,7 @@ const resultsList = document.getElementById("results-list");
 startBtn.addEventListener("click", async function() {
     try {
         await loadQuestions();
+        shuffleQuestions();
 
         startScreen.classList.add("hidden");
         questionScreen.classList.remove("hidden");
@@ -70,6 +72,8 @@ async function loadQuestions() {
 
 function displayQuestion() {
     const currentQuestion = questions[currentQuestionIndex];
+    const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
+
     questionNumber.textContent = `Question ${currentQuestionIndex + 1} of ${questions.length}`;
     questionText.textContent = currentQuestion.question;
 
@@ -91,6 +95,8 @@ function displayQuestion() {
     }
 
     startTimer();
+
+    progressBar.style.width = `${progress}%`;
 }
 
 function checkAnswer(selectedAnswer, button) {
@@ -208,4 +214,14 @@ function handleTimeout() {
 
     nextQuestionBtn.disabled = false;
     nextQuestionBtn.click();
+}
+
+function shuffleQuestions() {
+    for (let i = questions.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+
+        const temp = questions[i];
+        questions[i] = questions[j];
+        questions[j] = temp;
+    }
 }
