@@ -11,7 +11,37 @@
     <!-- Welcome Screen -->
     <div id="start-screen">
         <h1>Quiz App</h1>
-        <p>Welcome to Quiz App!</p>
+        <p>Choose a category to get started!</p>
+
+        <div id="category-container">
+
+            <button class="category-card selected" data-category="All Categories">
+                <h3>All Categories</h3>
+                <p>Mixed questions</p>
+            </button>
+
+            <button class="category-card" data-category="Data Structures">
+                <h3>Data Structures</h3>
+                <p>Stacks, queues and trees</p>
+            </button>
+
+            <button class="category-card" data-category="Algorithms">
+                <h3>Algorithms</h3>
+                <p>Sorting and searching</p>
+            </button>
+
+            <button class="category-card" data-category="Java">
+                <h3>Java</h3>
+                <p>Object-oriented programming</p>
+            </button>
+
+            <button class="category-card" data-category="Python">
+                <h3>Python</h3>
+                <p>Programming fundamentals</p>
+            </button>
+
+        </div>
+
         <button id="start-btn">Start Quiz</button>
     </div>
 
