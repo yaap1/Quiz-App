@@ -54,7 +54,7 @@ button:hover {
     display: none;
 }
 
-button:not(:disabled):hover {
+button:not(.category-card):not(:disabled):hover {
     background-color: #1d4ed8;
 }
 
