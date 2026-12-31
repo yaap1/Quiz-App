@@ -2,6 +2,10 @@
 
 An interactive, browser-based computer science quiz application built using vanilla JavaScript, HTML, and CSS.
 
+## Live Demo
+
+[Play the Quiz](https://yaap1.github.io/Quiz-App/)
+
 ## Features
 
 - Dynamic question loading from a JSON file
