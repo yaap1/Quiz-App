@@ -3,6 +3,8 @@ let questions = [];
 let currentQuestionIndex = 0;
 let score = 0;
 let userAnswers = [];
+let timeLeft = 60;
+let timerInterval;
 
 // Screen elements
 const startScreen = document.getElementById("start-screen");
@@ -19,6 +21,7 @@ const questionNumber = document.getElementById("question-number");
 const questionText = document.getElementById("question-text");
 const answerContainer = document.getElementById("answer-container");
 const scoreDisplay = document.getElementById("score-display");
+const timerDisplay = document.getElementById("timer");
 
 // Results elements
 const finalScore = document.getElementById("final-score");
@@ -86,9 +89,13 @@ function displayQuestion() {
 
         answerContainer.appendChild(button);
     }
+
+    startTimer();
 }
 
 function checkAnswer(selectedAnswer, button) {
+    clearInterval(timerInterval);
+
     const currentQuestion = questions[currentQuestionIndex];
 
     userAnswers.push({
@@ -166,3 +173,39 @@ restartBtn.addEventListener("click", function() {
     resultsScreen.classList.add("hidden");
     startScreen.classList.remove("hidden");
 });
+
+function startTimer() {
+    clearInterval(timerInterval);
+
+    timeLeft = 60;
+    timerDisplay.textContent = `Time remaining: ${timeLeft}s`;
+
+    timerInterval = setInterval(function() {
+        timeLeft--;
+
+        timerDisplay.textContent = `Time remaining: ${timeLeft}s`;
+
+        if (timeLeft === 0) {
+            clearInterval(timerInterval);
+            handleTimeout();
+        }
+    }, 1000);
+}
+
+function handleTimeout() {
+    const currentQuestion = questions[currentQuestionIndex];
+
+    score--;
+
+    userAnswers.push({
+        question: currentQuestion.question,
+        selectedAnswer: "Time expired",
+        correctAnswer: currentQuestion.correctAnswer,
+        isCorrect: false
+    });
+
+    scoreDisplay.textContent = `Score: ${score}`;
+
+    nextQuestionBtn.disabled = false;
+    nextQuestionBtn.click();
+}
