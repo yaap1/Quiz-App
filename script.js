@@ -1,3 +1,5 @@
+console.log("JavaScript loaded successfully");
+
 // Quiz state
 let questions = [];
 let currentQuestionIndex = 0;
@@ -65,7 +67,19 @@ async function loadQuestions() {
         throw new Error("Failed to load questions");
     }
 
-    questions = await response.json();
+    const allQuestions = await response.json();
+
+    console.log("Selected category:", selectedCategory);
+
+    if (selectedCategory === "All Categories") {
+        questions = allQuestions;
+    } else {
+        questions = allQuestions.filter(question =>
+            question.category === selectedCategory
+        );
+    }
+
+    console.log("Filtered question count:", questions.length);
 
     if (questions.length === 0) {
         throw new Error("No questions available");

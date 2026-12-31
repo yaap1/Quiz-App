@@ -1,62 +1,143 @@
+
 [
     {
         "id": 1,
+        "category": "Data Structures",
         "question": "Which data structure follows FIFO?",
         "options": ["Stack", "Queue", "Tree", "Graph"],
         "correctAnswer": "Queue"
     },
     {
         "id": 2,
+        "category": "Data Structures",
         "question": "Which data structure follows LIFO?",
-        "options": ["Queue", "Graph", "Stack", "Array"],
+        "options": ["Queue", "Stack", "Graph", "Linked List"],
         "correctAnswer": "Stack"
     },
     {
         "id": 3,
+        "category": "Algorithms",
         "question": "What is the worst-case time complexity of binary search?",
-        "options": ["O(n)", "O(n^2)", "O(log n)", "O(1)"],
+        "options": ["O(n)", "O(n²)", "O(log n)", "O(1)"],
         "correctAnswer": "O(log n)"
     },
     {
         "id": 4,
-        "question": "Which data structure is typically used for breadth-first search?",
-        "options": ["Stack", "Queue", "Heap", "HashMap"],
+        "category": "Algorithms",
+        "question": "Which data structure is typically used in breadth-first search?",
+        "options": ["Stack", "Queue", "Hash Table", "Heap"],
         "correctAnswer": "Queue"
     },
     {
         "id": 5,
+        "category": "Algorithms",
         "question": "Which sorting algorithm has a worst-case time complexity of O(n log n)?",
-        "options": ["Bubble Sort", "Insertion Sort", "Merge Sort", "Selection Sort"],
+        "options": ["Bubble Sort", "Selection Sort", "Insertion Sort", "Merge Sort"],
         "correctAnswer": "Merge Sort"
     },
     {
         "id": 6,
-        "question": "How many children can a node in a binary tree have at most?",
-        "options": ["1", "2", "3", "Unlimited"],
+        "category": "Data Structures",
+        "question": "What is the maximum number of children a node in a binary tree can have?",
+        "options": ["1", "2", "3", "4"],
         "correctAnswer": "2"
     },
     {
         "id": 7,
+        "category": "Algorithms",
         "question": "Which algorithm finds shortest paths in a graph with non-negative edge weights?",
-        "options": ["Kruskal's Algorithm", "Prim's Algorithm", "Dijkstra's Algorithm", "Depth-First Search"],
+        "options": ["Kruskal's Algorithm", "Dijkstra's Algorithm", "Depth-First Search", "Merge Sort"],
         "correctAnswer": "Dijkstra's Algorithm"
     },
     {
         "id": 8,
+        "category": "Data Structures",
         "question": "What is the average-case lookup time in a well-designed hash table?",
-        "options": ["O(n)", "O(log n)", "O(n^2)", "O(1)"],
+        "options": ["O(n)", "O(log n)", "O(1)", "O(n²)"],
         "correctAnswer": "O(1)"
     },
     {
         "id": 9,
+        "category": "Algorithms",
         "question": "What prevents a recursive function from calling itself indefinitely?",
-        "options": ["A constructor", "A base case", "A loop", "A global variable"],
+        "options": ["A loop", "A base case", "An array", "A constructor"],
         "correctAnswer": "A base case"
     },
     {
         "id": 10,
-        "question": "Which algorithm is used to construct a minimum spanning tree?",
-        "options": ["Binary Search", "Dijkstra's Algorithm", "Kruskal's Algorithm", "Merge Sort"],
+        "category": "Algorithms",
+        "question": "Which algorithm constructs a minimum spanning tree?",
+        "options": ["Binary Search", "Dijkstra's Algorithm", "Kruskal's Algorithm", "Quick Sort"],
         "correctAnswer": "Kruskal's Algorithm"
+    },
+    {
+        "id": 11,
+        "category": "Java",
+        "question": "Which keyword is used for class inheritance in Java?",
+        "options": ["implements", "extends", "inherits", "super"],
+        "correctAnswer": "extends"
+    },
+    {
+        "id": 12,
+        "category": "Java",
+        "question": "Which method compares the contents of two Java strings?",
+        "options": ["equals()", "compare()", "match()", "same()"],
+        "correctAnswer": "equals()"
+    },
+    {
+        "id": 13,
+        "category": "Java",
+        "question": "Which Java collection implements a dynamically resizable array?",
+        "options": ["HashMap", "HashSet", "ArrayList", "TreeMap"],
+        "correctAnswer": "ArrayList"
+    },
+    {
+        "id": 14,
+        "category": "Java",
+        "question": "Which keyword prevents a variable from being reassigned in Java?",
+        "options": ["static", "private", "void", "final"],
+        "correctAnswer": "final"
+    },
+    {
+        "id": 15,
+        "category": "Java",
+        "question": "What is the result of integer division 7 / 2 in Java?",
+        "options": ["3.5", "4", "3", "2"],
+        "correctAnswer": "3"
+    },
+    {
+        "id": 16,
+        "category": "Python",
+        "question": "Which keyword defines a function in Python?",
+        "options": ["function", "def", "func", "method"],
+        "correctAnswer": "def"
+    },
+    {
+        "id": 17,
+        "category": "Python",
+        "question": "Which Python data type is immutable?",
+        "options": ["List", "Dictionary", "Set", "Tuple"],
+        "correctAnswer": "Tuple"
+    },
+    {
+        "id": 18,
+        "category": "Python",
+        "question": "Which method adds an element to the end of a Python list?",
+        "options": ["add()", "push()", "append()", "put()"],
+        "correctAnswer": "append()"
+    },
+    {
+        "id": 19,
+        "category": "Python",
+        "question": "What is the result of len([10, 20, 30])?",
+        "options": ["2", "3", "30", "60"],
+        "correctAnswer": "3"
+    },
+    {
+        "id": 20,
+        "category": "Python",
+        "question": "Which operator performs floor division in Python?",
+        "options": ["/", "//", "%", "**"],
+        "correctAnswer": "//"
     }
 ]

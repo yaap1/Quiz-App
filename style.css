@@ -192,7 +192,8 @@ button:not(.category-card):not(:disabled):hover {
     transform: translateY(-3px);
 }
 
-.category-card.selected {
+.category-card.selected,
+.category-card.selected:hover {
     background-color: #eff6ff;
     border-color: #2563eb;
 }
