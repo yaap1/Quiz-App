@@ -10,6 +10,7 @@ let timerInterval;
 let selectedCategory = "All Categories";
 let selectedDifficulty = "All";
 let selectedTimeLimit = 60;
+let quizHistory = JSON.parse(localStorage.getItem("quizHistory")) || [];
 
 // Screen elements
 const startScreen = document.getElementById("start-screen");
@@ -24,6 +25,18 @@ const timeLimitSelect = document.getElementById("time-limit");
 const startBtn = document.getElementById("start-btn");
 const nextQuestionBtn = document.getElementById("next-question-btn");
 const restartBtn = document.getElementById("restart-btn");
+
+//stats screen
+const statsScreen = document.getElementById("stats-screen");
+
+const viewStatsBtn = document.getElementById("view-stats-btn");
+const backToQuizBtn = document.getElementById("back-to-quiz-btn");
+const clearHistoryBtn = document.getElementById("clear-history-btn");
+
+const totalQuizzes = document.getElementById("total-quizzes");
+const bestAccuracy = document.getElementById("best-accuracy");
+const averageAccuracy = document.getElementById("average-accuracy");
+const historyList = document.getElementById("history-list");
 
 // Question elements
 const questionNumber = document.getElementById("question-number");
@@ -162,6 +175,8 @@ function checkAnswer(selectedAnswer, button) {
 }
 
 function displayResults() {
+    saveQuizResult();
+
     finalScore.textContent = `Your Score: ${score}/${questions.length}`;
 
     resultsList.innerHTML = "";
@@ -288,4 +303,136 @@ difficultyButtons.forEach(button => {
 
         console.log(selectedDifficulty);
     });
+});
+
+function saveQuizResult() {
+    const correctAnswers = userAnswers.filter(
+        answer => answer.isCorrect
+    ).length;
+
+    const accuracy = Math.round(
+        (correctAnswers / questions.length) * 100
+    );
+
+    const quizResult = {
+        category: selectedCategory,
+        difficulty: selectedDifficulty,
+        score: score,
+        correctAnswers: correctAnswers,
+        totalQuestions: questions.length,
+        accuracy: accuracy,
+        timeLimit: selectedTimeLimit,
+        date: new Date().toISOString()
+    };
+
+    quizHistory.push(quizResult);
+
+    localStorage.setItem(
+        "quizHistory",
+        JSON.stringify(quizHistory)
+    );
+}
+
+viewStatsBtn.addEventListener("click", function() {
+    startScreen.classList.add("hidden");
+    statsScreen.classList.remove("hidden");
+
+    displayStatistics();
+    displayHistory();
+});
+
+backToQuizBtn.addEventListener("click", function() {
+    statsScreen.classList.add("hidden");
+    startScreen.classList.remove("hidden");
+});
+
+function displayStatistics() {
+    totalQuizzes.textContent = quizHistory.length;
+
+    if (quizHistory.length === 0) {
+        bestAccuracy.textContent = "0%";
+        averageAccuracy.textContent = "0%";
+        return;
+    }
+
+    const accuracies = quizHistory.map(
+        quiz => quiz.accuracy
+    );
+
+    const best = Math.max(...accuracies);
+
+    const average = Math.round(
+        accuracies.reduce((sum, accuracy) =>
+            sum + accuracy, 0
+        ) / accuracies.length
+    );
+
+    bestAccuracy.textContent = `${best}%`;
+    averageAccuracy.textContent = `${average}%`;
+}
+
+function displayHistory() {
+    historyList.innerHTML = "";
+
+    if (quizHistory.length === 0) {
+        historyList.textContent = "No quizzes completed yet.";
+        return;
+    }
+
+    const recentQuizzes = [...quizHistory].reverse();
+
+    for (const quiz of recentQuizzes) {
+        const item = document.createElement("div");
+        item.classList.add("history-item");
+
+        const details = document.createElement("div");
+
+        const category = document.createElement("h3");
+        category.textContent = quiz.category;
+
+        const difficulty = document.createElement("p");
+        difficulty.textContent =
+            `${quiz.difficulty} difficulty · ${quiz.totalQuestions} questions`;
+
+        const date = document.createElement("p");
+        date.textContent = new Date(quiz.date).toLocaleDateString();
+
+        details.appendChild(category);
+        details.appendChild(difficulty);
+        details.appendChild(date);
+
+        const scoreSection = document.createElement("div");
+        scoreSection.classList.add("history-score");
+
+        const score = document.createElement("h3");
+        score.textContent = `${quiz.score}/${quiz.totalQuestions}`;
+
+        const accuracy = document.createElement("p");
+        accuracy.textContent = `${quiz.accuracy}% accuracy`;
+
+        scoreSection.appendChild(score);
+        scoreSection.appendChild(accuracy);
+
+        item.appendChild(details);
+        item.appendChild(scoreSection);
+
+        historyList.appendChild(item);
+    }
+}
+
+clearHistoryBtn.addEventListener("click", function() {
+    const confirmed = confirm(
+        "Are you sure you want to clear your quiz history? This cannot be undone."
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    quizHistory = [];
+
+    localStorage.removeItem("quizHistory");
+
+    displayStatistics();
+    displayHistory();
 });

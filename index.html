@@ -91,6 +91,7 @@
         </div>
 
         <button id="start-btn">Start Quiz</button>
+        <button id="view-stats-btn">View Statistics</button>
     </div>
 
     <!-- Question Screen -->
@@ -120,6 +121,41 @@
 
         <button id="restart-btn">Restart Quiz</button>
     </div>
+
+    <div id="stats-screen" class="hidden">
+
+    <button id="back-to-quiz-btn">← Back to Quiz</button>
+
+    <h1>Your Statistics</h1>
+
+    <div id="stats-container">
+
+        <div class="stat-card">
+            <h2 id="total-quizzes">0</h2>
+            <p>Quizzes Completed</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="best-accuracy">0%</h2>
+            <p>Best Accuracy</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="average-accuracy">0%</h2>
+            <p>Average Accuracy</p>
+        </div>
+
+    </div>
+
+    <h2>Quiz History</h2>
+
+    <div id="history-list">
+        <p>No quizzes completed yet.</p>
+    </div>
+
+    <button id="clear-history-btn">Clear History</button>
+
+</div>
 
 <!-- Linking JavaScript file for functionality -->
     <script src="script.js"></script>
