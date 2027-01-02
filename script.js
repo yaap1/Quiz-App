@@ -14,6 +14,7 @@ let quizHistory = JSON.parse(localStorage.getItem("quizHistory")) || [];
 let accuracyChart = null;
 let categoryChart = null;
 let difficultyChart = null;
+let selectedSource = "local";
 
 // Screen elements
 const startScreen = document.getElementById("start-screen");
@@ -23,6 +24,9 @@ const categoryCards = document.querySelectorAll(".category-card");
 const difficultyButtons = document.querySelectorAll(".difficulty-btn");
 const questionCountSelect = document.getElementById("question-count");
 const timeLimitSelect = document.getElementById("time-limit");
+const sourceCards = document.querySelectorAll(".source-card");
+const categoryContainer = document.getElementById("category-container");
+const categoryHeading = document.getElementById("category-heading");
 
 // Button elements
 const startBtn = document.getElementById("start-btn");
@@ -54,6 +58,14 @@ const finalScore = document.getElementById("final-score");
 const resultsList = document.getElementById("results-list");
 
 startBtn.addEventListener("click", async function() {
+    const controls = startScreen.querySelectorAll("button, select");
+
+    controls.forEach(control => {
+        control.disabled = true;
+    });
+
+    startBtn.textContent = "Loading questions...";
+
     try {
         await loadQuestions();
         shuffleQuestions();
@@ -72,7 +84,21 @@ startBtn.addEventListener("click", async function() {
 
     } catch (error) {
         console.error(error);
-        alert("Unable to load the quiz. Please try again.");
+
+        if (error instanceof TypeError) {
+            alert(
+                "Unable to connect. Check your internet connection or try Built-in Questions."
+            );
+        } else {
+            alert(error.message);
+        }
+
+    } finally {
+        controls.forEach(control => {
+            control.disabled = false;
+        });
+
+        startBtn.textContent = "Start Quiz";
     }
 });
 
@@ -89,25 +115,32 @@ nextQuestionBtn.addEventListener("click", function() {
 });
 
 async function loadQuestions() {
-    const response = await fetch("questions.json");
+    if (selectedSource === "online") {
+        const apiQuestions = await loadOnlineQuestions();
 
-    if (!response.ok) {
-        throw new Error("Failed to load questions");
+        questions = transformOnlineQuestions(apiQuestions);
+
+    } else {
+        const response = await fetch("questions.json");
+
+        if (!response.ok) {
+            throw new Error("Failed to load questions");
+        }
+
+        const allQuestions = await response.json();
+
+        questions = allQuestions.filter(question => {
+            const matchesCategory =
+                selectedCategory === "All Categories" ||
+                question.category === selectedCategory;
+
+            const matchesDifficulty =
+                selectedDifficulty === "All" ||
+                question.difficulty === selectedDifficulty;
+
+            return matchesCategory && matchesDifficulty;
+        });
     }
-
-    const allQuestions = await response.json();
-
-    questions = allQuestions.filter(question => {
-        const matchesCategory =
-            selectedCategory === "All Categories" ||
-            question.category === selectedCategory;
-
-        const matchesDifficulty =
-            selectedDifficulty === "All" ||
-            question.difficulty === selectedDifficulty;
-
-        return matchesCategory && matchesDifficulty;
-    });
 
     if (questions.length === 0) {
         throw new Error("No questions available");
@@ -318,7 +351,10 @@ function saveQuizResult() {
     );
 
     const quizResult = {
-        category: selectedCategory,
+        category: selectedSource === "online"
+            ? "Computer Trivia"
+            : selectedCategory,
+        source: selectedSource,
         difficulty: selectedDifficulty,
         score: score,
         correctAnswers: correctAnswers,
@@ -500,7 +536,8 @@ function displayCategoryChart() {
         "Data Structures",
         "Algorithms",
         "Java",
-        "Python"
+        "Python",
+        "Computer Trivia"
     ];
 
     const averages = calculateAverageAccuracy(
@@ -525,7 +562,8 @@ function displayCategoryChart() {
                         "#2563eb",
                         "#8b5cf6",
                         "#f59e0b",
-                        "#10b981"
+                        "#10b981",
+                        "#ec4899"
                     ],
                     borderRadius: 6
                 }]
@@ -620,5 +658,133 @@ function calculateAverageAccuracy(property, values) {
         return Math.round(
             totalAccuracy / matchingQuizzes.length
         );
+    });
+}
+
+sourceCards.forEach(card => {
+    card.addEventListener("click", function() {
+        sourceCards.forEach(c => {
+            c.classList.remove("selected");
+        });
+
+        card.classList.add("selected");
+        selectedSource = card.dataset.source;
+
+        if (selectedSource === "online") {
+            categoryContainer.style.display = "none";
+            categoryHeading.style.display = "none";
+
+            questionCountSelect.querySelector(
+                'option[value="All"]'
+            ).textContent = "50 (maximum)";
+
+        } else {
+            categoryContainer.style.display = "";
+            categoryHeading.style.display = "";
+
+            questionCountSelect.querySelector(
+                'option[value="All"]'
+            ).textContent = "All";
+        }
+
+        console.log(selectedSource);
+    });
+});
+
+async function loadOnlineQuestions() {
+    const selectedCount = questionCountSelect.value;
+
+    const amount = selectedCount === "All"
+        ? 50
+        : Number(selectedCount);
+
+    const url = new URL("https://opentdb.com/api.php");
+
+    url.searchParams.set("amount", amount);
+    url.searchParams.set("category", 18);
+    url.searchParams.set("type", "multiple");
+
+    if (selectedDifficulty !== "All") {
+        url.searchParams.set(
+            "difficulty",
+            selectedDifficulty.toLowerCase()
+        );
+    }
+
+    const response = await fetch(url);
+
+    if (response.status === 429) {
+        throw new Error(
+            "Too many requests. Please wait a few seconds and try again."
+        );
+    }
+
+    if (!response.ok) {
+        throw new Error(
+            "Unable to connect to the question service."
+        );
+    }
+
+    const data = await response.json();
+
+    switch (data.response_code) {
+        case 0:
+            return data.results;
+
+        case 1:
+            throw new Error(
+                "Not enough questions available. Try fewer questions or a different difficulty."
+            );
+
+        case 5:
+            throw new Error(
+                "Too many requests. Please wait a few seconds and try again."
+            );
+
+        default:
+            throw new Error(
+                "Unable to retrieve online questions."
+            );
+    }
+}
+
+function decodeHTML(text) {
+    const textarea = document.createElement("textarea");
+    textarea.innerHTML = text;
+    return textarea.value;
+}
+
+function shuffleArray(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+
+    return array;
+}
+
+function transformOnlineQuestions(apiQuestions) {
+    return apiQuestions.map(question => {
+        const correctAnswer = decodeHTML(
+            question.correct_answer
+        );
+
+        const incorrectAnswers = question.incorrect_answers.map(
+            answer => decodeHTML(answer)
+        );
+
+        const options = shuffleArray([
+            correctAnswer,
+            ...incorrectAnswers
+        ]);
+
+        return {
+            question: decodeHTML(question.question),
+            correctAnswer: correctAnswer,
+            options: options,
+            difficulty: question.difficulty.charAt(0).toUpperCase()
+                + question.difficulty.slice(1),
+            category: "Computer Trivia"
+        };
     });
 }

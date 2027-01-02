@@ -11,7 +11,23 @@
     <!-- Welcome Screen -->
     <div id="start-screen">
         <h1>Quiz App</h1>
-        <p>Choose a category to get started!</p>
+        <p>Customize your quiz to get started!</p>
+
+        <h3>Choose Question Source</h3>
+
+        <div id="source-container">
+            <button class="source-card selected" data-source="local">
+                <h3>Built-in Questions</h3>
+                <p>120 programming questions</p>
+            </button>
+
+            <button class="source-card" data-source="online">
+                <h3>Online Questions</h3>
+                <p>Computer science trivia</p>
+            </button>
+        </div>
+
+        <h3 id="category-heading">Choose a Category</h3>
 
         <div id="category-container">
 
@@ -92,6 +108,20 @@
 
         <button id="start-btn">Start Quiz</button>
         <button id="view-stats-btn">View Statistics</button>
+
+        <p id="api-attribution">
+            Online questions provided by
+            <a href="https://opentdb.com/"
+            target="_blank" rel="noopener noreferrer">
+                Open Trivia Database
+            </a>
+            under the
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+            target="_blank" rel="noopener noreferrer">
+                CC BY-SA 4.0 License
+            </a>.
+            Answer order randomized and HTML entities decoded.
+        </p>
     </div>
 
     <!-- Question Screen -->

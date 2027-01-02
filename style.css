@@ -54,7 +54,7 @@ button:hover {
     display: none;
 }
 
-button:not(.category-card):not(.difficulty-btn):not(:disabled):hover {
+button:not(.category-card):not(.difficulty-btn):not(.source-card):not(:disabled):hover{
     background-color: #1d4ed8;
 }
 
@@ -456,4 +456,67 @@ button:not(.category-card):not(.difficulty-btn):not(:disabled):hover {
     position: relative;
     height: 250px;
     width: 100%;
+}
+
+#source-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin: 20px 0 25px;
+}
+
+.source-card {
+    background-color: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    color: #1e293b;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s ease;
+}
+
+.source-card h3 {
+    font-size: 16px;
+    margin: 0 0 8px;
+}
+
+.source-card p {
+    font-size: 13px;
+    color: #64748b;
+    margin: 0;
+}
+
+.source-card:hover {
+    background-color: #eff6ff;
+    border-color: #93c5fd;
+    transform: translateY(-3px);
+}
+
+.source-card.selected,
+.source-card.selected:hover {
+    background-color: #eff6ff;
+    border-color: #2563eb;
+}
+
+#start-screen button:disabled,
+#start-screen select:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#api-attribution {
+    font-size: 12px;
+    color: #64748b;
+    line-height: 1.6;
+    margin-top: 20px;
+}
+
+#api-attribution a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+#api-attribution a:hover {
+    text-decoration: underline;
 }
