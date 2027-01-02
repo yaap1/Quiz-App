@@ -11,6 +11,9 @@ let selectedCategory = "All Categories";
 let selectedDifficulty = "All";
 let selectedTimeLimit = 60;
 let quizHistory = JSON.parse(localStorage.getItem("quizHistory")) || [];
+let accuracyChart = null;
+let categoryChart = null;
+let difficultyChart = null;
 
 // Screen elements
 const startScreen = document.getElementById("start-screen");
@@ -339,6 +342,9 @@ viewStatsBtn.addEventListener("click", function() {
 
     displayStatistics();
     displayHistory();
+    displayAccuracyChart();
+    displayCategoryChart();
+    displayDifficultyChart();
 });
 
 backToQuizBtn.addEventListener("click", function() {
@@ -435,4 +441,184 @@ clearHistoryBtn.addEventListener("click", function() {
 
     displayStatistics();
     displayHistory();
+    displayAccuracyChart();
+    displayCategoryChart();
+    displayDifficultyChart();
 });
+
+function displayAccuracyChart() {
+    const labels = quizHistory.map(
+        (quiz, index) => `Quiz ${index + 1}`
+    );
+
+    const accuracies = quizHistory.map(
+        quiz => quiz.accuracy
+    );
+
+    if (accuracyChart !== null) {
+        accuracyChart.destroy();
+    }
+
+    accuracyChart = new Chart(
+        document.getElementById("accuracy-chart"),
+        {
+            type: "line",
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: "Accuracy (%)",
+                    data: accuracies,
+                    borderColor: "#2563eb",
+                    backgroundColor: "rgba(37, 99, 235, 0.1)",
+                    fill: true,
+                    tension: 0.3,
+                    pointRadius: 5,
+                    pointHoverRadius: 8,
+                    pointBackgroundColor: "#2563eb"
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        min: 0,
+                        max: 100,
+                        ticks: {
+                            callback: value => `${value}%`
+                        }
+                    }
+                }
+            }
+        }
+    );
+}
+
+function displayCategoryChart() {
+    const categories = [
+        "All Categories",
+        "Data Structures",
+        "Algorithms",
+        "Java",
+        "Python"
+    ];
+
+    const averages = calculateAverageAccuracy(
+        "category", categories
+    );
+
+    if (categoryChart !== null) {
+        categoryChart.destroy();
+    }
+
+    categoryChart = new Chart(
+        document.getElementById("category-chart"),
+        {
+            type: "bar",
+            data: {
+                labels: categories,
+                datasets: [{
+                    label: "Average Accuracy (%)",
+                    data: averages,
+                    backgroundColor: [
+                        "#64748b",
+                        "#2563eb",
+                        "#8b5cf6",
+                        "#f59e0b",
+                        "#10b981"
+                    ],
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        min: 0,
+                        max: 100,
+                        ticks: {
+                            callback: value => `${value}%`
+                        }
+                    }
+                }
+            }
+        }
+    );
+}
+
+function displayDifficultyChart() {
+    const difficulties = ["All", "Easy", "Medium", "Hard"];
+
+    const averages = calculateAverageAccuracy(
+        "difficulty", difficulties
+    );
+
+    if (difficultyChart !== null) {
+        difficultyChart.destroy();
+    }
+
+    difficultyChart = new Chart(
+        document.getElementById("difficulty-chart"),
+        {
+            type: "bar",
+            data: {
+                labels: difficulties,
+                datasets: [{
+                    label: "Average Accuracy (%)",
+                    data: averages,
+                    backgroundColor: [
+                        "#64748b",
+                        "#16a34a",
+                        "#f59e0b",
+                        "#dc2626"
+                    ],
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        min: 0,
+                        max: 100,
+                        ticks: {
+                            callback: value => `${value}%`
+                        }
+                    }
+                }
+            }
+        }
+    );
+}
+
+function calculateAverageAccuracy(property, values) {
+    return values.map(value => {
+        const matchingQuizzes = quizHistory.filter(
+            quiz => quiz[property] === value
+        );
+
+        if (matchingQuizzes.length === 0) {
+            return null;
+        }
+
+        const totalAccuracy = matchingQuizzes.reduce(
+            (sum, quiz) => sum + quiz.accuracy, 0
+        );
+
+        return Math.round(
+            totalAccuracy / matchingQuizzes.length
+        );
+    });
+}

@@ -437,3 +437,23 @@ button:not(.category-card):not(.difficulty-btn):not(:disabled):hover {
     background-repeat: no-repeat;
     background-position: right 12px center;
 }
+
+.chart-card {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.chart-card h3 {
+    color: #1e293b;
+    font-size: 16px;
+    margin: 0 0 15px;
+}
+
+.chart-container {
+    position: relative;
+    height: 250px;
+    width: 100%;
+}

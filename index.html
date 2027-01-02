@@ -147,6 +147,29 @@
 
     </div>
 
+    <h2>Performance Dashboard</h2>
+
+    <div class="chart-card">
+        <h3>Accuracy Over Time</h3>
+        <div class="chart-container">
+            <canvas id="accuracy-chart"></canvas>
+        </div>
+    </div>
+
+    <div class="chart-card">
+        <h3>Average Accuracy by Category</h3>
+        <div class="chart-container">
+            <canvas id="category-chart"></canvas>
+        </div>
+    </div>
+
+    <div class="chart-card">
+        <h3>Average Accuracy by Difficulty</h3>
+        <div class="chart-container">
+            <canvas id="difficulty-chart"></canvas>
+        </div>
+    </div>
+
     <h2>Quiz History</h2>
 
     <div id="history-list">
@@ -157,7 +180,10 @@
 
 </div>
 
-<!-- Linking JavaScript file for functionality -->
+    <!-- Chart.js library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+
+    <!-- Linking JavaScript file for functionality -->
     <script src="script.js"></script>
 
 </body>
